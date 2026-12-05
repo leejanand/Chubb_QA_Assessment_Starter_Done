@@ -1,0 +1,13 @@
+{
+  "invalid": {
+    "email": "invalid-user@example.com",
+    "password": "IncorrectPass123"
+  },
+  "malformedEmail": "not-an-email",
+  "ValidPlaceholderEmail": "qa@example.com",
+  "validPlaceholderPassword": "TestPass123",
+  "signup": {
+    "name": "QA Test User",
+    "password": "ValidPass123"
+  }
+}

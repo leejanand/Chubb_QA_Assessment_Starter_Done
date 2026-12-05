@@ -1,0 +1,48 @@
+# Test outputs
+test-results/
+**/test-results/
+
+# Analyser outputs
+outputs/
+**/outputs/
+
+# Codebase directories (cloned repos)
+codebase/
+**/codebase/
+
+# Python
+**/__pycache__/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.coverage
+.cache/
+venv/
+.venv/
+
+# Pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+
+@"
+node_modules/
+.next/
+dist/
+build/
+target/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+Add-Content .gitignore "`n~`$*.xlsx"
+"@ | Set-Content .gitignore

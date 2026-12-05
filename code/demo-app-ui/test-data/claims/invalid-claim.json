@@ -1,0 +1,6 @@
+{
+  "futureDate": "future",
+  "shortDescription": "short",
+  "overlongLocationLength": 201,
+  "amounts": ["0", "-1", "abc"]
+}

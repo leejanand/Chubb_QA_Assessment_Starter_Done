@@ -1,0 +1,45 @@
+{
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "97e1c312-7158-45fd-8bab-c26c4877a7f5",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "access_token",
+      "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICItdzhrZVF0UDA1d1hFRTVadUYtWjZVTzJxMUJPQUtrWk1TV2VmTl9hdW1ZIn0.eyJleHAiOjE3OTYzODI1NjMsImlhdCI6MTc5NjM4MDc2MywianRpIjoib25ydHJvOjg1MTVhMDdmLTVmY2YtNWYxYi02ZGExLWI0NmFlMjI1MjE5MiIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODE4MC9yZWFsbXMvZGVtby1hcHAiLCJzdWIiOiIwMmUyZWI5NS1kMTljLTQ3ODYtODI2ZS0zYjUyYTQxYTU4YTIiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJkZW1vLWFwcC11aSIsInNpZCI6IlhxcjF5TWljOGxMd1FpLWlmaDBXU2loWiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDozMDAwIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJhZG1pbiJdfSwic2NvcGUiOiJwcm9maWxlIGVtYWlsIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInJvbGVzIjpbImFkbWluIl0sIm5hbWUiOiJBZG1pbiBVc2VyIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW5AZGVtby5jb20iLCJnaXZlbl9uYW1lIjoiQWRtaW4iLCJmYW1pbHlfbmFtZSI6IlVzZXIiLCJlbWFpbCI6ImFkbWluQGRlbW8uY29tIn0.VEPvTE7M1tRI3ZlMKZBWDrB95w2ovp1c9SqHcZSuJGQHS2QYrwzIaw-34RaaIlHIJLhcL4CjnnpkCD5Qebbuedwfd8YylI8HqYVQyAMmL4pu5PwWxoH7ymhhO6fnvBdG4nyz25Ru-fWFt5QOxPozy9N9JqYAN4f0gwSYKLMSFkkxo2UhZJ7gg8VF0X8vw-EGPKQlIPBLq7WEBUBAwgVOgVrp_ShHUL9miLy_jhortQVu_DXU7E-Ve0-KdNsALTF0rzQVVdBsTkgGrT_tFAVA7rfQzLRb2-wD-PCzc-bXHw09rd9k09t1xocs-AmjU8de03f5DD1GCCsTYUjLoY6vvg",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1796381063.098712,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "refresh_token",
+      "value": "eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIxYjFlY2FkNS1lMzJiLTQzZmMtODU5Yi1mNTc4OWVlOGFhNzIifQ.eyJleHAiOjE3OTYzODI1NjMsImlhdCI6MTc5NjM4MDc2MywianRpIjoiYjI4YWYwZDUtNzFhZC03Njc4LTYxNjItN2UxMGU0ZWNjNmMzIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgwL3JlYWxtcy9kZW1vLWFwcCIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODE4MC9yZWFsbXMvZGVtby1hcHAiLCJzdWIiOiIwMmUyZWI5NS1kMTljLTQ3ODYtODI2ZS0zYjUyYTQxYTU4YTIiLCJ0eXAiOiJSZWZyZXNoIiwiYXpwIjoiZGVtby1hcHAtdWkiLCJzaWQiOiJYcXIxeU1pYzhsTHdRaS1pZmgwV1NpaFoiLCJzY29wZSI6InJvbGVzIHByb2ZpbGUgZW1haWwgd2ViLW9yaWdpbnMgYWNyIGJhc2ljIiwicmV1c2VfaWQiOiIyOWViYjM0Ni0wZTQ2LTQ4ZDYtODk3Yi04ZDNlOGI4NWQ0ZWEifQ.Vo0y2LT46uNLUhHZ0_Z8jXpzUamr3MffMyyzhEQzdf0KfPC1cD5LhBXzAie2yVQHHeTmg2Qi1QkfW2Dnz4lJQg",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1796382563.098868,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:3001",
+      "localStorage": [
+        {
+          "name": "auth-storage",
+          "value": "{\"state\":{\"user\":{\"userId\":\"02e2eb95-d19c-4786-826e-3b52a41a58a2\",\"email\":\"admin@demo.com\",\"name\":\"Admin User\",\"role\":\"ADMIN\"},\"isAuthenticated\":true},\"version\":0}"
+        }
+      ]
+    }
+  ]
+}

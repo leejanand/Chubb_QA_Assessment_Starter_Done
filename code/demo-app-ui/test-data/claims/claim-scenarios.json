@@ -1,0 +1,27 @@
+{
+  "validClaim": {
+    "location": "123 Main Street, Springfield test",
+    "description": "Water damage from a burst pipe in the basement.",
+    "amount": "500"
+  },
+  "missingFields": {
+    "location": "",
+    "description": "",
+    "amount": ""
+  },
+  "shortDescription": "short",
+  "overlongLocationLength": 201,
+  "amountBoundaries": ["0", "-1", "abc"],
+  "timezoneCases": {
+    "localDateMaximum": {
+      "timezoneBeforeUtcNoon": "Etc/GMT+12",
+      "timezoneAtOrAfterUtcNoon": "Pacific/Kiritimati"
+    },
+    "negativeOffsetIncidentDate": {
+      "timezoneId": "America/Los_Angeles",
+      "now": "2026-12-04T12:00:00.000Z",
+      "incidentDate": "2026-12-03",
+      "expectedReviewDate": "December 3, 2026"
+    }
+  }
+}

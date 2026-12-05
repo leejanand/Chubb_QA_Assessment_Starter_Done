@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chubb QA Assessment - System Architecture</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #1f2937; margin: 0; font-size: 10.5pt; }
+    .page { width: 267mm; min-height: 186mm; box-sizing: border-box; padding: 8mm 10mm; }
+    h1 { color: #111827; font-size: 22pt; margin: 0 0 3mm; }
+    h2 { color: #153b6b; font-size: 14pt; margin: 5mm 0 2mm; border-bottom: 1px solid #d9e2ec; padding-bottom: 1.5mm; }
+    h3 { color: #153b6b; font-size: 11pt; margin: 2mm 0 1mm; }
+    .subtitle { color: #64748b; margin: 0 0 4mm; }
+    .diagram { border: 1px solid #d9e2ec; background: #fbfdff; height: 125mm; margin-bottom: 3mm; }
+    .diagram svg { width: 100%; height: 100%; display: block; }
+    .content { columns: 2; column-gap: 8mm; }
+    .block { break-inside: avoid; margin-bottom: 3mm; }
+    p { margin: 1mm 0 2mm; line-height: 1.38; }
+    ul { margin: 1mm 0 2mm; padding-left: 5mm; line-height: 1.35; }
+    li { margin-bottom: 0.5mm; }
+    .flow { break-inside: avoid; column-span: all; background: #eef5fc; border-left: 4px solid #2f6fb5; padding: 2mm 3mm; margin: 1mm 0 3mm; }
+    .assumption { break-inside: avoid; background: #fff7df; border: 1px solid #e6cf82; padding: 2mm 3mm; }
+    .legend { font-size: 9pt; color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Chubb QA Assessment - System Architecture</h1>
+    <p class="subtitle">Insurance claims demo application | Docker Compose deployment</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1080 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System architecture diagram">
+        <defs>
+          <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#4b6478"/>
+          </marker>
+          <style>
+            .app { fill:#eaf2fb; stroke:#2f6fb5; stroke-width:2; }
+            .infra { fill:#f1f5f3; stroke:#6c8177; stroke-width:2; }
+            .optional { fill:#fff7df; stroke:#b09a52; stroke-width:2; stroke-dasharray:7 5; }
+            .title { font:700 16px Arial; fill:#16324f; }
+            .detail { font:12px Arial; fill:#475569; }
+            .label { font:12px Arial; fill:#334155; paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round; }
+            .line { fill:none; stroke:#4b6478; stroke-width:2.2; marker-end:url(#arrow); }
+            .dash { fill:none; stroke:#8a763f; stroke-width:2; stroke-dasharray:7 5; marker-end:url(#arrow); }
+          </style>
+        </defs>
+
+        <text x="24" y="28" class="detail" font-weight="700">APPLICATION SERVICES</text>
+        <rect x="20" y="48" width="220" height="100" rx="10" class="app"/>
+        <text x="130" y="82" text-anchor="middle" class="title">Next.js UI</text>
+        <text x="130" y="105" text-anchor="middle" class="detail">React 19 | Port 3001</text>
+
+        <rect x="300" y="48" width="220" height="100" rx="10" class="app"/>
+        <text x="410" y="82" text-anchor="middle" class="title">BFF Service</text>
+        <text x="410" y="105" text-anchor="middle" class="detail">Spring Boot 4 | Port 8090</text>
+
+        <rect x="580" y="48" width="220" height="100" rx="10" class="app"/>
+        <text x="690" y="82" text-anchor="middle" class="title">Claims Service</text>
+        <text x="690" y="105" text-anchor="middle" class="detail">Spring Boot 4 | Port 8080</text>
+
+        <text x="24" y="208" class="detail" font-weight="700">INFRASTRUCTURE</text>
+        <rect x="20" y="228" width="220" height="88" rx="10" class="infra"/>
+        <text x="130" y="262" text-anchor="middle" class="title">PostgreSQL</text>
+        <text x="130" y="285" text-anchor="middle" class="detail">Claims persistence | 5432</text>
+
+        <rect x="300" y="228" width="220" height="88" rx="10" class="infra"/>
+        <text x="410" y="262" text-anchor="middle" class="title">Redis</text>
+        <text x="410" y="285" text-anchor="middle" class="detail">Distributed cache | 6379</text>
+
+        <rect x="580" y="228" width="220" height="88" rx="10" class="infra"/>
+        <text x="690" y="262" text-anchor="middle" class="title">Apache Kafka</text>
+        <text x="690" y="285" text-anchor="middle" class="detail">Event streaming | 9092</text>
+
+        <rect x="840" y="228" width="220" height="88" rx="10" class="infra"/>
+        <text x="950" y="262" text-anchor="middle" class="title">Zookeeper</text>
+        <text x="950" y="285" text-anchor="middle" class="detail">Kafka coordination | 2181</text>
+
+        <rect x="300" y="352" width="220" height="88" rx="10" class="infra"/>
+        <text x="410" y="386" text-anchor="middle" class="title">Keycloak</text>
+        <text x="410" y="409" text-anchor="middle" class="detail">OAuth2 / OIDC | 8180</text>
+
+        <rect x="580" y="352" width="220" height="88" rx="10" class="infra"/>
+        <text x="690" y="386" text-anchor="middle" class="title">Kafka UI</text>
+        <text x="690" y="409" text-anchor="middle" class="detail">Topic browser | 9093</text>
+
+        <rect x="20" y="352" width="220" height="88" rx="10" class="optional"/>
+        <text x="130" y="386" text-anchor="middle" class="title">Debezium (optional)</text>
+        <text x="130" y="409" text-anchor="middle" class="detail">PostgreSQL CDC | 8083</text>
+
+        <path d="M240 98 H300" class="line"/>
+        <text x="270" y="88" text-anchor="middle" class="label">HTTP/REST</text>
+        <text x="270" y="122" text-anchor="middle" class="label">WebSocket</text>
+
+        <path d="M520 98 H580" class="line"/>
+        <text x="550" y="88" text-anchor="middle" class="label">HTTP/REST</text>
+
+        <path d="M690 148 V228" class="line"/>
+        <text x="717" y="190" class="label">JPA / SQL</text>
+
+        <path d="M410 148 C410 178,410 198,410 228" class="line"/>
+        <text x="440" y="190" class="label">cache / Redis</text>
+
+        <path d="M690 148 C610 190,510 205,130 228" class="dash"/>
+        <text x="590" y="184" class="label">publish/consume events</text>
+
+        <path d="M690 148 C720 190,690 205,690 228" class="line"/>
+
+        <path d="M410 148 V352" class="line"/>
+        <text x="440" y="324" class="label">JWT validation</text>
+
+        <path d="M690 316 V352" class="line"/>
+        <text x="720" y="336" class="label">browse broker</text>
+
+        <path d="M800 272 H840" class="line"/>
+        <text x="820" y="261" text-anchor="middle" class="label">cluster</text>
+
+        <path d="M130 352 V316" class="dash"/>
+        <text x="160" y="334" class="label">WAL</text>
+        <path d="M240 396 C340 396,500 330,580 294" class="dash"/>
+        <text x="400" y="353" class="label">CDC events (if enabled)</text>
+      </svg>
+    </div>
+
+    <div class="flow">
+      <strong>Main request flow:</strong> Browser → Next.js UI → BFF Service (REST/WebSocket) → Claims Service (REST) → PostgreSQL.
+      The UI and both Spring services use Keycloak-issued JWTs for authentication and authorization.
+    </div>
+
+    <div class="content">
+      <div class="block">
+        <h2>Major Components</h2>
+        <h3>Next.js UI</h3>
+        <p>Next.js 16 and React 19 presentation tier. Calls the BFF through generated HTTP clients and receives live claim updates over WebSocket.</p>
+
+        <h3>BFF Service</h3>
+        <p>Spring Boot 4 API gateway for the UI. Proxies REST requests, validates OAuth2 JWTs, caches session-related data in Redis, consumes Kafka events, and pushes WebSocket updates.</p>
+
+        <h3>Claims Service</h3>
+        <p>Spring Boot 4 core claims domain. Provides claims and user APIs, uses JPA/Liquibase with PostgreSQL, caches dashboard data in Redis, and publishes or consumes Kafka events.</p>
+      </div>
+
+      <div class="block">
+        <h2>Infrastructure</h2>
+        <ul>
+          <li><strong>PostgreSQL:</strong> primary relational data store for claims and users.</li>
+          <li><strong>Redis:</strong> distributed application cache; the BFF also uses Redis for session/token-related state.</li>
+          <li><strong>Kafka:</strong> asynchronous claim event transport between application services.</li>
+          <li><strong>Zookeeper:</strong> coordination service for the configured Kafka broker.</li>
+          <li><strong>Keycloak:</strong> OAuth2/OIDC identity provider for browser login and JWT validation.</li>
+          <li><strong>Kafka UI:</strong> operational browser interface for Kafka topics and messages.</li>
+          <li><strong>Debezium:</strong> optional PostgreSQL WAL change-data-capture connector.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>Authentication Flow</h2>
+        <ol>
+          <li>The browser starts the OAuth2/OIDC login flow and is redirected to Keycloak.</li>
+          <li>Keycloak authenticates the user and returns tokens to the Next.js application.</li>
+          <li>The UI sends the JWT on REST and WebSocket requests.</li>
+          <li>BFF and Claims services validate the JWT using Keycloak's issuer/JWK configuration.</li>
+          <li>Authorized requests are forwarded to the target service or domain operation.</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h2>Asynchronous Events</h2>
+        <p>By default, the Claims Service publishes claim domain events directly to Kafka after writes. The BFF consumes those events and sends real-time notifications through WebSocket to the UI.</p>
+        <p>In optional CDC mode, Debezium reads PostgreSQL changes and publishes database change events to Kafka. The application compose file sets <code>APP_EVENTS_CDC_ENABLED=true</code>; whether both direct publishing and CDC are active is an implementation/configuration detail that should be verified before load or E2E testing.</p>
+      </div>
+
+      <div class="block assumption">
+        <h2>Verified vs. Assumed</h2>
+        <p><strong>Verified:</strong> Docker network, service ports, PostgreSQL, Redis, Kafka, Zookeeper, Keycloak, Kafka UI, REST, WebSocket, JWT validation, and direct Kafka event handling are confirmed by repository configuration or source.</p>
+        <p><strong>Assumed/verify before use:</strong> Debezium is optional and requires the CDC Compose configuration. The exact direct-publish versus CDC event mode depends on runtime flags. Redis is confirmed for application caching; more detailed session/token ownership should be confirmed in source.</p>
+      </div>
+
+      <p class="legend">Sources: ARCHITECTURE.md, architecture-diagram.excalidraw, docker-compose.infra.yml, docker-compose.apps.yml, README.md, and backend source/configuration.</p>
+    </div>
+  </div>
+</body>
+</html>
